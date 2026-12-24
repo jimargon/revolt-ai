@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
     const traceForStorage = {
       mode: analysis.mode,
       fallback_reason: analysis.fallback_reason,
-      model: analysis.mode === "gemini" ? "gemini-2.5-flash" : null,
+      model: analysis.mode === "gemini" ? "gemini-3.5-flash-lite" : null,
       model_summary: analysis.model_summary,
       steps: analysis.trace,
     };

@@ -89,7 +89,7 @@ JSON `401`.
 
 ### `POST /api/agent/analyze`
 
-Membutuhkan sesi. Backend menjalankan Gemini (`gemini-2.5-flash`) dengan
+Membutuhkan sesi. Backend menjalankan Gemini (`gemini-3.5-flash-lite`) dengan
 tiga tool berurutan:
 
 1. `evaluate_battery_grade`
@@ -209,7 +209,7 @@ Tombol setujui wajib terkunci sampai checkbox keselamatan dicentang.
       "agent_trace_json": {
         "mode": "gemini",
         "fallback_reason": null,
-        "model": "gemini-2.5-flash",
+        "model": "gemini-3.5-flash-lite",
         "steps": []
       },
       "created_at": "2026-12-24T14:00:00.000Z"

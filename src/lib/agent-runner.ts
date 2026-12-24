@@ -18,7 +18,7 @@ import {
   type PartnerOption,
 } from "@/lib/agent-tools";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_TIMEOUT_MS = 25_000;
 
 function fallbackReasonFor(error: unknown): string {
