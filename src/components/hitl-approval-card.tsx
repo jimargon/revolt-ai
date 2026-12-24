@@ -58,18 +58,18 @@ function pathwayBadge(pathway: string) {
   if (pathway === "SECOND_LIFE_BESS") {
     return {
       label: "Second-Life BESS",
-      className: "bg-emerald-500/15 text-[#4edea3] border-emerald-500/35",
+      className: "bg-emerald-50 text-emerald-700 border-emerald-200",
     };
   }
   if (pathway === "REFURBISH") {
     return {
       label: "Refurbish Modul",
-      className: "bg-sky-500/15 text-[#89ceff] border-sky-500/35",
+      className: "bg-sky-50 text-sky-700 border-sky-200",
     };
   }
   return {
     label: "Recycle B3",
-    className: "bg-rose-500/15 text-rose-300 border-rose-500/35",
+    className: "bg-rose-50 text-rose-700 border-rose-200",
   };
 }
 
@@ -195,21 +195,21 @@ export function HitlApprovalCard({
 
   if (approvedResult) {
     return (
-      <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/35 p-5 space-y-4">
+      <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 space-y-4">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 text-[#4edea3] shrink-0 mt-0.5" />
+          <CheckCircle2 className="h-6 w-6 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-slate-900">
               Order Disetujui &amp; Dieksekusi (HITL Commit)
             </h3>
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-slate-700 mt-1">
               Manifest{" "}
-              <code className="font-mono text-[#4edea3] font-semibold">
+              <code className="font-mono text-emerald-700 font-semibold">
                 {approvedResult.manifest_code}
               </code>{" "}
               telah diterbitkan dan payload JSON telah dikirim ke simulasi inbox
               webhook{" "}
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-slate-900">
                 {approvedResult.partner_name}
               </span>
               .
@@ -221,7 +221,7 @@ export function HitlApprovalCard({
           {approvedResult.download_url && (
             <a
               href={approvedResult.download_url}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#10b981] hover:bg-[#4edea3] text-[#020617] font-semibold px-4 py-2.5 text-xs transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 text-xs transition shadow-xs"
             >
               <FileDown className="h-4 w-4" />
               Unduh PDF Manifest Serah Terima
@@ -230,7 +230,7 @@ export function HitlApprovalCard({
 
           <Link
             href="/webhook-inbox"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#171f33] hover:bg-[#222a3d] border border-[#222a3d] text-slate-100 font-medium px-4 py-2.5 text-xs transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-medium px-4 py-2.5 text-xs transition"
           >
             Buka Inbox Webhook Mitra
             <ArrowRight className="h-3.5 w-3.5" />
@@ -242,15 +242,15 @@ export function HitlApprovalCard({
 
   if (rejectedReasonSaved) {
     return (
-      <div className="rounded-2xl bg-rose-500/10 border border-rose-500/35 p-5 space-y-2">
-        <div className="flex items-center gap-2 text-rose-300 font-semibold text-sm">
+      <div className="rounded-2xl bg-rose-50 border border-rose-200 p-5 space-y-2">
+        <div className="flex items-center gap-2 text-rose-700 font-semibold text-sm">
           <XCircle className="h-5 w-5" />
           Order Ditolak / Ditahan untuk Inspeksi Lanjutan
         </div>
-        <p className="text-xs text-slate-300">
+        <p className="text-xs text-slate-700">
           Alasan teknisi: <span className="italic">{rejectedReasonSaved}</span>
         </p>
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[11px] text-slate-500">
           Tidak ada webhook yang dikirim dan tidak ada manifest yang dibuat.
         </p>
       </div>
@@ -258,11 +258,11 @@ export function HitlApprovalCard({
   }
 
   return (
-    <div className="rounded-2xl bg-[#131b2e] border border-amber-500/45 p-5 space-y-4 shadow-[0_8px_24px_-4px_rgba(2,6,23,0.75)]">
+    <div className="rounded-2xl bg-white border-2 border-amber-300/90 p-5 space-y-4 shadow-md shadow-amber-100/60">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-[#ffb95f]" />
-          <h3 className="text-sm font-bold text-white">
+          <ShieldCheck className="h-5 w-5 text-amber-600" />
+          <h3 className="text-sm font-bold text-slate-900">
             Gerbang Persetujuan Human-in-the-Loop (HITL)
           </h3>
         </div>
@@ -274,35 +274,35 @@ export function HitlApprovalCard({
       </div>
 
       {recommendation.safety_flag && (
-        <div className="rounded-xl bg-rose-500/15 border border-rose-500/50 p-3.5 flex items-start gap-3">
-          <ShieldAlert className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
+        <div className="rounded-xl bg-rose-50 border border-rose-300 p-3.5 flex items-start gap-3">
+          <ShieldAlert className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
           <div>
-            <div className="text-xs font-bold text-rose-200 uppercase tracking-wide">
+            <div className="text-xs font-bold text-rose-800 uppercase tracking-wide">
               Safety Flag B3 Aktif — Jalur Second-Life Diblokir
             </div>
-            <p className="text-xs text-rose-200/90 mt-1 leading-relaxed">
+            <p className="text-xs text-rose-700 mt-1 leading-relaxed">
               {recommendation.risk_note}
             </p>
           </div>
         </div>
       )}
 
-      <div className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 space-y-1.5">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+      <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1.5">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           Ringkasan Reasoning Agen AI ({recommendation.grade_label})
         </div>
-        <p className="text-xs text-slate-200 leading-relaxed">
+        <p className="text-xs text-slate-700 leading-relaxed">
           {recommendation.reasoning_summary || modelSummary}
         </p>
         {!recommendation.safety_flag && recommendation.risk_note && (
-          <p className="text-[11px] text-[#ffb95f] pt-1">
+          <p className="text-[11px] text-amber-700 pt-1">
             {recommendation.risk_note}
           </p>
         )}
       </div>
 
       <div className="space-y-2">
-        <div className="text-xs font-semibold text-slate-200">
+        <div className="text-xs font-semibold text-slate-800">
           Pilih Mitra Offtaker (Dapat Diganti Teknisi):
         </div>
         <div className="space-y-2">
@@ -311,10 +311,10 @@ export function HitlApprovalCard({
             return (
               <label
                 key={partner.partner_id}
-                className={`block rounded-xl border p-3.5 cursor-pointer transition ${
+                className={`block rounded-xl border p-3.5 cursor-pointer transition-all ${
                   isSelected
-                    ? "bg-emerald-500/10 border-[#10b981]/60"
-                    : "bg-[#0b1326] border-[#222a3d] hover:border-slate-600"
+                    ? "bg-emerald-50/70 border-emerald-400 shadow-2xs"
+                    : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/50"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -324,15 +324,15 @@ export function HitlApprovalCard({
                       name={`partner_choice_${orderId}`}
                       checked={isSelected}
                       onChange={() => setSelectedPartnerId(partner.partner_id)}
-                      className="mt-1 accent-emerald-500"
+                      className="mt-1 accent-emerald-600"
                     />
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-xs font-semibold text-slate-900">
                           {partner.name}
                         </span>
                         {(partner.is_recommended || idx === 0) && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#4edea3] border border-emerald-500/30">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
                             Rekomendasi Utama
                             {savingsDiff > 0
                               ? ` (+${formatIdr(savingsDiff)} lebih optimal)`
@@ -340,25 +340,25 @@ export function HitlApprovalCard({
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
+                      <div className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
                         Kota: {partner.city} · Tarif:{" "}
                         {formatIdr(partner.rate_per_kwh_idr)}/kWh
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-1 tabular-nums">
+                      <div className="text-[11px] text-slate-500 mt-1 tabular-nums">
                         Nilai Kotor: {formatIdr(partner.gross_value_idr)} ·
                         Ongkos Angkut B3: {formatIdr(partner.logistics_fee_idr)}
                       </div>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-slate-500">
                       Nilai Bersih
                     </div>
                     <div
                       className={`text-sm font-bold tabular-nums ${
                         partner.net_value_idr >= 0
-                          ? "text-[#4edea3]"
-                          : "text-rose-400"
+                          ? "text-emerald-600"
+                          : "text-rose-600"
                       }`}
                     >
                       {formatIdr(partner.net_value_idr)}
@@ -372,14 +372,14 @@ export function HitlApprovalCard({
       </div>
 
       {mustConfirmSafety && (
-        <label className="flex items-start gap-2.5 rounded-xl bg-rose-950/40 border border-rose-500/45 p-3 cursor-pointer">
+        <label className="flex items-start gap-2.5 rounded-xl bg-rose-50 border border-rose-300 p-3 cursor-pointer">
           <input
             type="checkbox"
             checked={safetyConfirmed}
             onChange={(e) => setSafetyConfirmed(e.target.checked)}
-            className="mt-0.5 accent-rose-500"
+            className="mt-0.5 accent-rose-600"
           />
-          <span className="text-xs text-rose-100 leading-snug">
+          <span className="text-xs text-rose-800 font-medium leading-snug">
             Saya telah memverifikasi prosedur isolasi dan pengemasan limbah B3
             sesuai standar bengkel.
           </span>
@@ -387,15 +387,15 @@ export function HitlApprovalCard({
       )}
 
       {error && (
-        <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-3 py-2 text-xs text-rose-300 flex items-center gap-2">
+        <div className="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {rejectMode ? (
-        <div className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 space-y-2.5">
-          <label className="block text-xs font-medium text-slate-300">
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+          <label className="block text-xs font-medium text-slate-700">
             Alasan Penolakan / Penahanan Inspeksi Lanjutan
           </label>
           <textarea
@@ -403,14 +403,14 @@ export function HitlApprovalCard({
             value={rejectionReason}
             onChange={(e) => setRejectionReason(e.target.value)}
             placeholder="Contoh: Ditahan untuk inspeksi lanjutan oleh teknisi."
-            className="w-full rounded-lg bg-[#131b2e] border border-[#222a3d] px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-rose-500/50"
+            className="w-full rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500/30"
           />
           <div className="flex items-center gap-2">
             <button
               type="button"
               disabled={submitting === "reject"}
               onClick={handleReject}
-              className="rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold px-4 py-2 text-xs transition cursor-pointer disabled:opacity-60"
+              className="rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold px-4 py-2 text-xs transition cursor-pointer disabled:opacity-60"
             >
               {submitting === "reject"
                 ? "Menyimpan..."
@@ -422,7 +422,7 @@ export function HitlApprovalCard({
                 setRejectMode(false);
                 setError(null);
               }}
-              className="rounded-xl bg-[#171f33] hover:bg-[#222a3d] text-slate-300 px-3 py-2 text-xs transition cursor-pointer"
+              className="rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 px-3 py-2 text-xs transition cursor-pointer"
             >
               Batal
             </button>
@@ -434,7 +434,7 @@ export function HitlApprovalCard({
             type="button"
             disabled={!canApprove}
             onClick={handleApprove}
-            className="flex-1 min-w-[200px] rounded-xl bg-[#10b981] hover:bg-[#4edea3] disabled:opacity-40 disabled:cursor-not-allowed text-[#020617] font-semibold py-2.5 px-4 text-xs transition flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 min-w-[200px] rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 px-4 text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
           >
             {submitting === "approve" ? (
               <>
@@ -452,7 +452,7 @@ export function HitlApprovalCard({
           <button
             type="button"
             onClick={() => setRejectMode(true)}
-            className="rounded-xl bg-transparent hover:bg-rose-500/10 border border-rose-500/40 text-rose-300 font-medium py-2.5 px-4 text-xs transition cursor-pointer"
+            className="rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-600 font-medium py-2.5 px-4 text-xs transition cursor-pointer"
           >
             Tolak / Tahan
           </button>

@@ -91,23 +91,23 @@ export default function PartnersPage() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-white">
+            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
               Direktori Mitra &amp; Arsip Manifest PDF
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Katalog mitra offtaker resmi (Data Sintetis) serta arsip dokumen
               serah terima yang telah disetujui HITL.
             </p>
           </div>
 
-          <div className="inline-flex rounded-xl bg-[#131b2e] border border-[#222a3d] p-1">
+          <div className="inline-flex rounded-xl bg-white border border-slate-200 p-1 shadow-2xs">
             <button
               type="button"
               onClick={() => setTab("directory")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 tab === "directory"
-                  ? "bg-[#10b981] text-[#020617] font-semibold"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <Building2 className="h-3.5 w-3.5" />
@@ -118,8 +118,8 @@ export default function PartnersPage() {
               onClick={() => setTab("manifests")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 tab === "manifests"
-                  ? "bg-[#10b981] text-[#020617] font-semibold"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -130,13 +130,15 @@ export default function PartnersPage() {
 
         {tab === "directory" ? (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[#131b2e] border border-[#222a3d] p-4">
+            <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-white border border-slate-200/90 p-4 shadow-xs">
               <div className="flex items-center gap-2">
-                <span className="text-xs text-slate-400">Jenis Mitra:</span>
+                <span className="text-xs font-medium text-slate-500">
+                  Jenis Mitra:
+                </span>
                 <select
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
-                  className="rounded-xl bg-[#060e20] border border-[#222a3d] px-3 py-1.5 text-xs text-white"
+                  className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-900"
                 >
                   <option value="ALL">Semua</option>
                   <option value="SECOND_LIFE_BESS">Second-Life BESS</option>
@@ -146,11 +148,13 @@ export default function PartnersPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-slate-400">Kimia Baterai:</span>
+                <span className="text-xs font-medium text-slate-500">
+                  Kimia Baterai:
+                </span>
                 <select
                   value={chemFilter}
                   onChange={(e) => setChemFilter(e.target.value)}
-                  className="rounded-xl bg-[#060e20] border border-[#222a3d] px-3 py-1.5 text-xs text-white"
+                  className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-900"
                 >
                   <option value="ALL">Semua (LFP &amp; NMC)</option>
                   <option value="LFP">LFP</option>
@@ -160,7 +164,7 @@ export default function PartnersPage() {
             </div>
 
             {loading ? (
-              <div className="p-8 flex items-center justify-center gap-2 text-xs text-slate-400">
+              <div className="p-8 flex items-center justify-center gap-2 text-xs text-slate-500">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Memuat direktori mitra...
               </div>
@@ -169,29 +173,29 @@ export default function PartnersPage() {
                 {partners.map((p) => (
                   <div
                     key={p.id}
-                    className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-5 space-y-3"
+                    className="rounded-2xl bg-white border border-slate-200/90 p-5 space-y-3 shadow-xs hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-bold text-white">
+                        <h3 className="text-sm font-bold text-slate-900">
                           {p.name}
                         </h3>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-slate-500 mt-0.5">
                           Kota: {p.city} · Kimia:{" "}
                           {p.accepted_chemistry.join(", ")}
                         </p>
                       </div>
-                      <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                      <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
                         {pathwayLabel(p.partner_type)}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#060e20] border border-[#222a3d] p-3 text-xs">
+                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs">
                       <div>
                         <div className="text-[11px] text-slate-500">
                           Tarif / kWh
                         </div>
-                        <div className="font-semibold text-emerald-400">
+                        <div className="font-bold text-emerald-700 tabular-nums">
                           {formatIdr(p.rate_per_kwh_idr)}
                         </div>
                       </div>
@@ -199,20 +203,20 @@ export default function PartnersPage() {
                         <div className="text-[11px] text-slate-500">
                           Biaya Logistik Dasar
                         </div>
-                        <div className="font-semibold text-slate-200">
+                        <div className="font-bold text-slate-800 tabular-nums">
                           {formatIdr(p.logistics_base_fee_idr)}
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-[11px] text-slate-400 space-y-1">
+                    <div className="text-[11px] text-slate-500 space-y-1">
                       <div>
-                        <span className="text-slate-500">Izin/Catatan:</span>{" "}
+                        <span className="text-slate-400">Izin/Catatan:</span>{" "}
                         {p.license_note}
                       </div>
                       <div className="truncate">
-                        <span className="text-slate-500">Webhook:</span>{" "}
-                        <code className="text-slate-300">
+                        <span className="text-slate-400">Webhook:</span>{" "}
+                        <code className="text-slate-700 font-mono">
                           {p.webhook_endpoint}
                         </code>
                       </div>
@@ -223,16 +227,16 @@ export default function PartnersPage() {
             )}
           </div>
         ) : (
-          <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] overflow-hidden">
+          <div className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-xs">
             {approvedOrders.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-slate-500">
                 Belum ada order berstatus APPROVED. Setujui order di halaman
                 Triage untuk menerbitkan Manifest PDF.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#060e20] text-slate-400 border-b border-[#222a3d]">
+                  <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
                     <tr>
                       <th className="px-4 py-3 font-medium">Kode Manifest</th>
                       <th className="px-4 py-3 font-medium">Tanggal Approval</th>
@@ -242,32 +246,32 @@ export default function PartnersPage() {
                       <th className="px-4 py-3 font-medium text-right">PDF</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80">
+                  <tbody className="divide-y divide-slate-100">
                     {approvedOrders.map((o) => (
-                      <tr key={o.id} className="hover:bg-slate-800/30">
-                        <td className="px-4 py-3 font-mono text-emerald-300 font-semibold">
+                      <tr key={o.id} className="hover:bg-slate-50/80">
+                        <td className="px-4 py-3 font-mono text-emerald-700 font-semibold">
                           {o.manifest_code}
                         </td>
-                        <td className="px-4 py-3 text-slate-300">
+                        <td className="px-4 py-3 text-slate-600">
                           {new Date(o.approved_at).toLocaleString("id-ID", {
                             timeZone: "Asia/Jakarta",
                           })}{" "}
                           WIB
                         </td>
-                        <td className="px-4 py-3 text-slate-200">
+                        <td className="px-4 py-3 text-slate-800">
                           {o.approved_by}
                         </td>
-                        <td className="px-4 py-3 text-slate-200">
+                        <td className="px-4 py-3 text-slate-800">
                           {o.partner?.name || "-"}
                         </td>
-                        <td className="px-4 py-3 font-semibold text-white">
+                        <td className="px-4 py-3 font-semibold text-slate-900 tabular-nums">
                           {formatIdr(Number(o.net_value_idr))}
                         </td>
                         <td className="px-4 py-3 text-right">
                           {o.manifest_download_url && (
                             <a
                               href={o.manifest_download_url}
-                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 px-3 py-1.5 text-[11px] font-medium text-emerald-300"
+                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 text-[11px] font-medium text-emerald-700"
                             >
                               <FileDown className="h-3.5 w-3.5" />
                               Unduh Ulang PDF
@@ -286,4 +290,3 @@ export default function PartnersPage() {
     </AppShell>
   );
 }
-

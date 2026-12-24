@@ -71,20 +71,20 @@ function formatIdr(value: number): string {
 function statusBadge(status: OrderItem["status"]) {
   if (status === "APPROVED") {
     return (
-      <span className="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-medium text-[#4edea3]">
+      <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
         Disetujui
       </span>
     );
   }
   if (status === "REJECTED") {
     return (
-      <span className="inline-flex items-center rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-[11px] font-medium text-rose-300">
+      <span className="inline-flex items-center rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-[11px] font-medium text-rose-700">
         Ditolak
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-medium text-[#ffb95f]">
+    <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-medium text-amber-700">
       Menunggu HITL
     </span>
   );
@@ -175,10 +175,10 @@ export default function DashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-white tracking-tight">
-              Mission Control — Dashboard Sirkular EV
+            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+              Dashboard Ringkasan Sirkular
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Pantau hasil triage agen ReVolt AI, antrean persetujuan HITL, dan
               estimasi nilai sirkular baterai EV (Data Sintetis).
             </p>
@@ -187,14 +187,14 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={loadDashboard}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#131b2e] hover:bg-[#171f33] border border-[#222a3d] px-3 py-2 text-xs font-medium text-slate-300 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 transition cursor-pointer shadow-2xs"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Muat Ulang
             </button>
             <Link
               href="/triage"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#10b981] hover:bg-[#4edea3] text-[#020617] font-semibold px-4 py-2 text-xs transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 text-xs transition shadow-sm"
             >
               <Activity className="h-3.5 w-3.5" />
               Mulai Triage Baru
@@ -203,89 +203,97 @@ export default function DashboardPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3.5 text-xs text-rose-300">
+          <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-700">
             {error}
           </div>
         )}
 
-        {/* Carbon Impact Hero Banner */}
-        <div className="rounded-2xl bg-gradient-to-r from-emerald-500/15 via-[#131b2e] to-sky-500/15 border border-emerald-500/30 p-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
-              <Leaf className="h-5 w-5 text-[#4edea3]" />
+        {/* Asymmetric Bento Grid: Hero Impact + 4 KPI Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-6 flex flex-col justify-between shadow-sm">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full">
+                <Leaf className="h-3.5 w-3.5" />
+                Dampak Dekarbonisasi
+              </span>
+              <Coins className="h-5 w-5 text-emerald-200" />
             </div>
-            <div>
-              <div className="text-[11px] font-semibold text-[#4edea3] uppercase tracking-wider">
-                Dampak Ekonomi Sirkular &amp; Dekarbonisasi
+            <div className="my-4">
+              <div className="text-xs text-emerald-100">
+                Total Estimasi Nilai Sirkular Disetujui
               </div>
-              <div className="text-sm text-slate-200 mt-0.5">
-                Estimasi emisi karbon tercegah dari order disetujui:{" "}
-                <span className="font-bold text-white tabular-nums">
-                  {loading
-                    ? "—"
-                    : `${estimatedCo2SavedKg.toLocaleString("id-ID")} kg CO₂e`}
-                </span>
+              <div className="text-3xl font-bold tracking-tight mt-1 tabular-nums">
+                {loading
+                  ? "—"
+                  : formatIdr(summary?.total_circular_value_idr ?? 0)}
               </div>
             </div>
-          </div>
-          <div className="text-[11px] font-mono text-slate-300 bg-[#060e20]/80 border border-[#222a3d] px-3 py-1.5 rounded-lg">
-            Second-Life BESS · Refurbish · Recycle B3
-          </div>
-        </div>
-
-        {/* 4 KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Total Baterai Dianalisis</span>
-              <Layers className="h-4 w-4 text-[#89ceff]" />
-            </div>
-            <div className="text-2xl font-bold text-white mt-2 tabular-nums">
-              {loading ? "—" : (summary?.total_analyzed ?? 0)}
+            <div className="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-emerald-50">
+              <span>Emisi Karbon Tercegah</span>
+              <span className="font-bold tabular-nums">
+                {loading
+                  ? "—"
+                  : `${estimatedCo2SavedKg.toLocaleString("id-ID")} kg CO₂e`}
+              </span>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Menunggu Persetujuan HITL</span>
-              <Clock className="h-4 w-4 text-[#ffb95f]" />
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+                <span>Total Baterai Dianalisis</span>
+                <div className="h-8 w-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center">
+                  <Layers className="h-4 w-4 text-sky-600" />
+                </div>
+              </div>
+              <div className="text-3xl font-bold text-slate-900 mt-4 tabular-nums tracking-tight">
+                {loading ? "—" : (summary?.total_analyzed ?? 0)}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-1">
+                Asesmen tercatat di Supabase
+              </div>
             </div>
-            <div className="text-2xl font-bold text-[#ffb95f] mt-2 tabular-nums">
-              {loading ? "—" : (summary?.pending_approval ?? 0)}
-            </div>
-          </div>
 
-          <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Order Disetujui</span>
-              <CheckCircle2 className="h-4 w-4 text-[#4edea3]" />
+            <div className="rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+                <span>Menunggu HITL</span>
+                <div className="h-8 w-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center">
+                  <Clock className="h-4 w-4 text-amber-600" />
+                </div>
+              </div>
+              <div className="text-3xl font-bold text-amber-600 mt-4 tabular-nums tracking-tight">
+                {loading ? "—" : (summary?.pending_approval ?? 0)}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-1">
+                Butuh verifikasi teknisi
+              </div>
             </div>
-            <div className="text-2xl font-bold text-[#4edea3] mt-2 tabular-nums">
-              {loading ? "—" : (summary?.approved ?? 0)}
-            </div>
-          </div>
 
-          <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Total Estimasi Nilai Sirkular</span>
-              <Coins className="h-4 w-4 text-[#4edea3]" />
-            </div>
-            <div className="text-xl font-bold text-white mt-2 tabular-nums">
-              {loading
-                ? "—"
-                : formatIdr(summary?.total_circular_value_idr ?? 0)}
+            <div className="rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+                <span>Order Disetujui</span>
+                <div className="h-8 w-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                </div>
+              </div>
+              <div className="text-3xl font-bold text-emerald-600 mt-4 tabular-nums tracking-tight">
+                {loading ? "—" : (summary?.approved ?? 0)}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-1">
+                Manifest &amp; webhook terbit
+              </div>
             </div>
           </div>
         </div>
 
         {/* Circular Pathway Distribution + Corridor Map */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-7 rounded-2xl bg-[#131b2e] border border-[#222a3d] p-5 space-y-3 flex flex-col justify-between">
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/90 p-5 space-y-3 flex flex-col justify-between shadow-xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-white">
+              <h2 className="text-sm font-semibold text-slate-900">
                 Ringkasan Distribusi Jalur Sirkular
               </h2>
-              <span className="text-xs text-slate-400 tabular-nums">
+              <span className="text-xs text-slate-500 tabular-nums">
                 Total: {totalPathways} asesmen
               </span>
             </div>
@@ -294,20 +302,20 @@ export default function DashboardPage() {
                 {
                   label: "Second-Life BESS",
                   count: distribution?.SECOND_LIFE_BESS ?? 0,
-                  bar: "bg-[#10b981]",
-                  badge: "text-[#4edea3] bg-emerald-500/10 border-emerald-500/30",
+                  bar: "bg-emerald-500",
+                  badge: "text-emerald-700 bg-emerald-50 border-emerald-200",
                 },
                 {
                   label: "Refurbish Modul",
                   count: distribution?.REFURBISH ?? 0,
-                  bar: "bg-[#0ea5e9]",
-                  badge: "text-[#89ceff] bg-sky-500/10 border-sky-500/30",
+                  bar: "bg-sky-500",
+                  badge: "text-sky-700 bg-sky-50 border-sky-200",
                 },
                 {
                   label: "Recycle B3",
                   count: distribution?.RECYCLE_B3 ?? 0,
                   bar: "bg-rose-500",
-                  badge: "text-rose-300 bg-rose-500/10 border-rose-500/30",
+                  badge: "text-rose-700 bg-rose-50 border-rose-200",
                 },
               ].map((item) => {
                 const pct =
@@ -317,7 +325,7 @@ export default function DashboardPage() {
                 return (
                   <div
                     key={item.label}
-                    className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 space-y-2"
+                    className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-3.5 space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <span
@@ -325,14 +333,14 @@ export default function DashboardPage() {
                       >
                         {item.label}
                       </span>
-                      <span className="text-sm font-bold text-white tabular-nums">
+                      <span className="text-sm font-bold text-slate-900 tabular-nums">
                         {item.count} unit{" "}
-                        <span className="text-xs font-normal text-slate-400">
+                        <span className="text-xs font-normal text-slate-500">
                           ({pct}%)
                         </span>
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#171f33] overflow-hidden">
+                    <div className="h-2 rounded-full bg-slate-200/80 overflow-hidden">
                       <div
                         className={`h-full ${item.bar} transition-all`}
                         style={{ width: `${pct}%` }}
@@ -354,8 +362,8 @@ export default function DashboardPage() {
         </div>
 
         {/* Order History Table with Filters & Search */}
-        <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#222a3d] flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-xs">
+          <div className="px-5 py-4 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
@@ -371,8 +379,8 @@ export default function DashboardPage() {
                   onClick={() => setStatusFilter(tab.key)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                     statusFilter === tab.key
-                      ? "bg-[#10b981] text-[#020617] font-semibold"
-                      : "bg-[#060e20] text-slate-300 hover:bg-[#171f33] border border-[#222a3d]"
+                      ? "bg-slate-900 text-white font-semibold"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/80"
                   }`}
                 >
                   {tab.label}
@@ -381,25 +389,25 @@ export default function DashboardPage() {
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="h-3.5 w-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari kode manifest atau mobil..."
-                className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                className="w-full rounded-lg bg-slate-50 border border-slate-200 pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
               />
             </div>
           </div>
 
           {loading ? (
-            <div className="p-8 flex items-center justify-center gap-2 text-xs text-slate-400">
+            <div className="p-8 flex items-center justify-center gap-2 text-xs text-slate-500">
               <Loader2 className="h-4 w-4 animate-spin" />
               Memuat data dari Supabase...
             </div>
           ) : filteredOrders.length === 0 ? (
             <div className="p-8 text-center space-y-2">
-              <p className="text-sm text-slate-300 font-medium">
+              <p className="text-sm text-slate-700 font-medium">
                 {orders.length === 0
                   ? "Belum ada asesmen baterai yang dijalankan."
                   : "Tidak ada order yang cocok dengan filter saat ini."}
@@ -412,7 +420,7 @@ export default function DashboardPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#060e20] text-slate-400 border-b border-[#222a3d]">
+                <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
                   <tr>
                     <th className="px-4 py-3 font-medium">Kode Manifest</th>
                     <th className="px-4 py-3 font-medium">
@@ -428,33 +436,33 @@ export default function DashboardPage() {
                     <th className="px-4 py-3 font-medium text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#222a3d]">
+                <tbody className="divide-y divide-slate-100">
                   {filteredOrders.map((order) => {
                     const a = order.assessment;
                     const p = order.partner;
                     return (
-                      <tr key={order.id} className="hover:bg-[#171f33]/70">
-                        <td className="px-4 py-3 font-mono text-slate-200">
+                      <tr key={order.id} className="hover:bg-slate-50/80">
+                        <td className="px-4 py-3 font-mono text-slate-700">
                           {order.manifest_code || "—"}
                         </td>
                         <td className="px-4 py-3">
-                          <div className="font-medium text-white">
+                          <div className="font-semibold text-slate-900">
                             {a?.vehicle_model || "-"}
                           </div>
-                          <div className="text-[11px] text-slate-400 tabular-nums">
+                          <div className="text-[11px] text-slate-500 tabular-nums">
                             {a?.chemistry} · {a?.capacity_kwh} kWh
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-slate-200 tabular-nums">
+                        <td className="px-4 py-3 text-slate-700 tabular-nums">
                           {a?.soh_pct ?? "-"}%
                         </td>
-                        <td className="px-4 py-3 text-slate-200">
+                        <td className="px-4 py-3 text-slate-700">
                           {pathwayLabel(a?.recommended_pathway)}
                         </td>
-                        <td className="px-4 py-3 text-slate-200">
+                        <td className="px-4 py-3 text-slate-700">
                           {p?.name || "-"}
                         </td>
-                        <td className="px-4 py-3 font-semibold text-[#4edea3] tabular-nums">
+                        <td className="px-4 py-3 font-semibold text-emerald-700 tabular-nums">
                           {formatIdr(Number(order.net_value_idr))}
                         </td>
                         <td className="px-4 py-3">{statusBadge(order.status)}</td>
@@ -464,7 +472,7 @@ export default function DashboardPage() {
                               order.manifest_download_url && (
                                 <a
                                   href={order.manifest_download_url}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-medium text-[#4edea3]"
+                                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 text-[11px] font-medium text-emerald-700"
                                 >
                                   <FileDown className="h-3.5 w-3.5" />
                                   Unduh PDF
@@ -479,8 +487,8 @@ export default function DashboardPage() {
                               }
                               className={`rounded-lg px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                                 order.status === "PENDING_APPROVAL"
-                                  ? "bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[#ffb95f]"
-                                  : "bg-[#171f33] hover:bg-[#222a3d] text-slate-200"
+                                  ? "bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700"
+                                  : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                               }`}
                             >
                               {selectedOrder?.id === order.id
@@ -500,17 +508,17 @@ export default function DashboardPage() {
           )}
 
           {selectedOrder && (
-            <div className="border-t border-[#222a3d] bg-[#060e20] p-5 space-y-4 text-xs">
+            <div className="border-t border-slate-200 bg-slate-50/70 p-5 space-y-4 text-xs">
               <div className="space-y-1.5">
-                <div className="font-semibold text-white">
+                <div className="font-semibold text-slate-900">
                   Detail Reasoning Agen AI —{" "}
                   {selectedOrder.assessment?.vehicle_model}
                 </div>
-                <p className="text-slate-300 leading-relaxed">
+                <p className="text-slate-600 leading-relaxed">
                   {selectedOrder.assessment?.agent_reasoning}
                 </p>
                 {selectedOrder.rejection_reason && (
-                  <p className="text-rose-300">
+                  <p className="text-rose-600 font-medium">
                     Alasan Penolakan: {selectedOrder.rejection_reason}
                   </p>
                 )}

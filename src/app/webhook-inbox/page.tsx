@@ -69,10 +69,10 @@ export default function WebhookInboxPage() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
               Simulasi Inbox Webhook Mitra
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Bukti eksekusi eksternal: setiap persetujuan HITL mengirim payload
               JSON terstruktur ke endpoint mitra (Data Sintetis).
             </p>
@@ -80,7 +80,7 @@ export default function WebhookInboxPage() {
           <button
             type="button"
             onClick={loadWebhooks}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#131b2e] hover:bg-[#171f33] border border-[#222a3d] px-3 py-2 text-xs font-medium text-slate-300 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 transition cursor-pointer shadow-2xs"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Segarkan Inbox
@@ -88,20 +88,20 @@ export default function WebhookInboxPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3.5 text-xs text-rose-300">
+          <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-700">
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="p-8 flex items-center justify-center gap-2 text-xs text-slate-400">
+          <div className="p-8 flex items-center justify-center gap-2 text-xs text-slate-500">
             <Loader2 className="h-4 w-4 animate-spin" />
             Memuat notifikasi webhook...
           </div>
         ) : webhooks.length === 0 ? (
-          <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-8 text-center space-y-2">
-            <Webhook className="h-6 w-6 text-slate-500 mx-auto" />
-            <div className="text-sm font-medium text-slate-300">
+          <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center space-y-2 shadow-xs">
+            <Webhook className="h-6 w-6 text-slate-400 mx-auto" />
+            <div className="text-sm font-medium text-slate-700">
               Belum ada payload webhook yang dikirim
             </div>
             <p className="text-xs text-slate-500">
@@ -124,22 +124,22 @@ export default function WebhookInboxPage() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-5 space-y-3"
+                  className="rounded-2xl bg-white border border-slate-200/90 p-5 space-y-3 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-bold text-white">
+                        <span className="text-sm font-bold text-slate-900">
                           {item.partner_name}
                         </span>
-                        <span className="font-mono text-xs text-[#4edea3] bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md">
+                        <span className="font-mono text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md font-semibold">
                           {manifestCode}
                         </span>
-                        <span className="font-mono text-[11px] text-[#89ceff] bg-sky-500/10 border border-sky-500/25 px-2 py-0.5 rounded-md">
+                        <span className="font-mono text-[11px] text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md">
                           {eventName}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-1.5 font-mono">
+                      <div className="text-[11px] text-slate-500 mt-1.5 font-mono">
                         {item.endpoint_url} ·{" "}
                         <span className="font-sans">
                           {new Date(item.created_at).toLocaleString("id-ID", {
@@ -156,11 +156,11 @@ export default function WebhookInboxPage() {
                         onClick={() =>
                           handleCopyJson(item.id, item.payload_json)
                         }
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#060e20] hover:bg-[#171f33] border border-[#222a3d] px-2.5 py-1 text-[11px] font-medium text-slate-300 transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition cursor-pointer"
                       >
                         {copiedId === item.id ? (
                           <>
-                            <Check className="h-3 w-3 text-[#4edea3]" />
+                            <Check className="h-3 w-3 text-emerald-600" />
                             Tersalin
                           </>
                         ) : (
@@ -170,7 +170,7 @@ export default function WebhookInboxPage() {
                           </>
                         )}
                       </button>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-[#4edea3]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         HTTP {item.http_status} OK
                       </span>
@@ -178,10 +178,10 @@ export default function WebhookInboxPage() {
                   </div>
 
                   <details open={idx === 0}>
-                    <summary className="text-xs font-medium text-slate-300 cursor-pointer select-none">
+                    <summary className="text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer select-none">
                       Payload JSON Terkirim
                     </summary>
-                    <pre className="mt-2 rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 text-[12px] font-mono text-slate-200 overflow-x-auto">
+                    <pre className="mt-2 rounded-xl bg-slate-900 border border-slate-800 p-3.5 text-[12px] font-mono text-slate-100 overflow-x-auto">
                       {JSON.stringify(item.payload_json, null, 2)}
                     </pre>
                   </details>

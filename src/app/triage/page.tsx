@@ -12,18 +12,18 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { BatteryPackScanner } from "@/components/battery-pack-scanner";
-import { WhatIfSimulator } from "@/components/what-if-simulator";
 import {
   AgentActivityLog,
   type AgentTraceStep,
 } from "@/components/agent-activity-log";
 import { AppShell } from "@/components/app-shell";
+import { BatteryPackScanner } from "@/components/battery-pack-scanner";
 import {
   HitlApprovalCard,
   type AnalyzeRecommendation,
   type PartnerOption,
 } from "@/components/hitl-approval-card";
+import { WhatIfSimulator } from "@/components/what-if-simulator";
 
 interface TriageFormState {
   vehicle_model: string;
@@ -102,31 +102,31 @@ function getBatteryGaugeInfo(
   if (physicalStatus === "SWELLING_OR_LEAK" || soh < 55) {
     return {
       zone: "Zona Bahaya B3 / Degradasi Berat",
-      barColor: "bg-rose-500 shadow-[0_0_16px_rgba(244,63,94,0.6)]",
-      badgeClass: "bg-rose-500/15 text-rose-300 border-rose-500/35",
+      barColor: "bg-rose-500",
+      badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
       isDanger: true,
     };
   }
   if (soh >= 70) {
     return {
       zone: "Zona Layak Traksi EV (Opsional Lepas Aset)",
-      barColor: "bg-[#10b981]",
-      badgeClass: "bg-emerald-500/15 text-[#4edea3] border-emerald-500/35",
+      barColor: "bg-emerald-500",
+      badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
       isDanger: false,
     };
   }
   if (physicalStatus === "LOCAL_MODULE_ISSUE") {
     return {
       zone: "Zona Kandidat Refurbish Modul",
-      barColor: "bg-[#0ea5e9]",
-      badgeClass: "bg-sky-500/15 text-[#89ceff] border-sky-500/35",
+      barColor: "bg-sky-500",
+      badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
       isDanger: false,
     };
   }
   return {
     zone: "Zona Second-Life BESS",
-    barColor: "bg-[#10b981]",
-    badgeClass: "bg-emerald-500/15 text-[#4edea3] border-emerald-500/35",
+    barColor: "bg-emerald-500",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
     isDanger: false,
   };
 }
@@ -211,7 +211,6 @@ export default function TriagePage() {
         completed_at: item.completed_at,
       }));
 
-      // Staggered reveal so task decomposition is visually clear
       if (trace.length > 0) {
         for (let i = 0; i < trace.length; i++) {
           await new Promise((r) => setTimeout(r, 220));
@@ -256,16 +255,16 @@ export default function TriagePage() {
     <AppShell>
       <div className="space-y-5">
         <div>
-          <h1 className="text-xl font-bold text-white tracking-tight">
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
             Triage Baterai EV &amp; Gerbang HITL
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Evaluasi otonom 3-tool agen AI dengan kendali persetujuan teknisi
             manusia.
           </p>
         </div>
 
-        {/* 4-Step Workflow Stepper (Stitch) */}
+        {/* 4-Step Workflow Stepper */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
           {[
             { num: 1, label: "1. Input Diagnostik" },
@@ -278,14 +277,14 @@ export default function TriagePage() {
             return (
               <div
                 key={item.num}
-                className={`rounded-xl border px-3 py-2.5 flex items-center gap-2 text-xs font-medium transition ${
+                className={`rounded-xl border px-3.5 py-2.5 flex items-center gap-2 text-xs font-medium transition shadow-2xs ${
                   isDone
-                    ? "bg-emerald-500/10 border-emerald-500/35 text-[#4edea3]"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-700"
                     : isActive && item.num === 3
-                      ? "bg-amber-500/15 border-amber-500/45 text-[#ffb95f]"
+                      ? "bg-amber-50 border-amber-300 text-amber-800"
                       : isActive
-                        ? "bg-sky-500/10 border-sky-500/35 text-[#89ceff]"
-                        : "bg-[#131b2e] border-[#222a3d] text-slate-500"
+                        ? "bg-sky-50 border-sky-200 text-sky-700"
+                        : "bg-white border-slate-200 text-slate-400"
                 }`}
               >
                 {isDone ? (
@@ -300,11 +299,11 @@ export default function TriagePage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left Column: Diagnostic Form + Battery Health Gauge */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#131b2e] border border-[#222a3d] p-5 space-y-4">
+          {/* Left Column: Diagnostic Form + Scanner + Gauge */}
+          <div className="lg:col-span-5 rounded-2xl bg-white border border-slate-200/90 p-5 space-y-4 shadow-xs">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                <Zap className="h-3.5 w-3.5 text-[#ffb95f]" />
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
+                <Zap className="h-3.5 w-3.5 text-amber-500" />
                 3 Preset Uji Cepat
               </div>
               <div className="grid grid-cols-1 gap-2">
@@ -318,14 +317,14 @@ export default function TriagePage() {
                       onClick={() => applyPreset(preset.id, preset.data)}
                       className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition cursor-pointer disabled:opacity-50 ${
                         isActive
-                          ? "bg-[#171f33] border-[#10b981]/50"
-                          : "bg-[#060e20] hover:bg-[#171f33] border-[#222a3d]"
+                          ? "bg-emerald-50/70 border-emerald-400 shadow-2xs"
+                          : "bg-slate-50 hover:bg-slate-100/80 border-slate-200"
                       }`}
                     >
-                      <span className="text-xs font-medium text-white">
+                      <span className="text-xs font-semibold text-slate-800">
                         {preset.label}
                       </span>
-                      <span className="text-[10px] font-semibold text-[#4edea3] bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full tabular-nums">
+                      <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-full tabular-nums">
                         {preset.badge}
                       </span>
                     </button>
@@ -334,7 +333,6 @@ export default function TriagePage() {
               </div>
             </div>
 
-            {/* 12-Module Interactive Battery Pack Scanner */}
             <BatteryPackScanner
               chemistry={form.chemistry}
               capacityKwh={form.capacity_kwh}
@@ -343,22 +341,22 @@ export default function TriagePage() {
               scanning={running}
             />
 
-            {/* Dynamic Battery Health Gauge */}
-            <div className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 space-y-2">
+            {/* Battery Health Gauge */}
+            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
                   {gauge.isDanger ? (
-                    <ShieldAlert className="h-4 w-4 text-rose-400" />
+                    <ShieldAlert className="h-4 w-4 text-rose-600" />
                   ) : (
-                    <Battery className="h-4 w-4 text-[#4edea3]" />
+                    <Battery className="h-4 w-4 text-emerald-600" />
                   )}
                   <span>Battery Health Gauge</span>
                 </div>
-                <span className="font-mono text-sm font-bold text-white tabular-nums">
+                <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">
                   {clampedSoh}% SoH
                 </span>
               </div>
-              <div className="h-2.5 w-full rounded-full bg-[#171f33] overflow-hidden">
+              <div className="h-2.5 w-full rounded-full bg-slate-200 overflow-hidden">
                 <div
                   className={`h-full transition-all duration-300 ${gauge.barColor}`}
                   style={{ width: `${clampedSoh}%` }}
@@ -370,7 +368,7 @@ export default function TriagePage() {
                 >
                   {gauge.zone}
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">
+                <span className="text-[10px] font-mono text-slate-500">
                   {form.chemistry} · {form.capacity_kwh} kWh
                 </span>
               </div>
@@ -378,10 +376,10 @@ export default function TriagePage() {
 
             <form
               onSubmit={handleRunAgent}
-              className="space-y-3 pt-2 border-t border-[#222a3d]"
+              className="space-y-3 pt-2 border-t border-slate-100"
             >
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Model Mobil Listrik
                 </label>
                 <input
@@ -391,13 +389,13 @@ export default function TriagePage() {
                   onChange={(e) =>
                     setForm({ ...form, vehicle_model: e.target.value })
                   }
-                  className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                  className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Kimia Baterai
                   </label>
                   <select
@@ -408,7 +406,7 @@ export default function TriagePage() {
                         chemistry: e.target.value as "LFP" | "NMC",
                       })
                     }
-                    className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                   >
                     <option value="LFP">LFP</option>
                     <option value="NMC">NMC</option>
@@ -416,7 +414,7 @@ export default function TriagePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Kapasitas Pack (kWh)
                   </label>
                   <input
@@ -431,14 +429,14 @@ export default function TriagePage() {
                         capacity_kwh: Number(e.target.value),
                       })
                     }
-                    className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     State of Health (SoH %)
                   </label>
                   <input
@@ -451,12 +449,12 @@ export default function TriagePage() {
                     onChange={(e) =>
                       setForm({ ...form, soh_pct: Number(e.target.value) })
                     }
-                    className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Jumlah Siklus
                   </label>
                   <input
@@ -470,14 +468,14 @@ export default function TriagePage() {
                         cycle_count: Number(e.target.value),
                       })
                     }
-                    className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Kondisi Fisik
                   </label>
                   <select
@@ -491,7 +489,7 @@ export default function TriagePage() {
                           | "SWELLING_OR_LEAK",
                       })
                     }
-                    className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                   >
                     <option value="NORMAL">Normal</option>
                     <option value="LOCAL_MODULE_ISSUE">
@@ -504,7 +502,7 @@ export default function TriagePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Lokasi Bengkel
                   </label>
                   <select
@@ -512,7 +510,7 @@ export default function TriagePage() {
                     onChange={(e) =>
                       setForm({ ...form, workshop_city: e.target.value })
                     }
-                    className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                   >
                     <option value="Bekasi">Bekasi</option>
                     <option value="Bandung">Bandung</option>
@@ -523,21 +521,21 @@ export default function TriagePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Catatan Tambahan Teknisi
                 </label>
                 <textarea
                   rows={2}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full rounded-lg bg-[#060e20] border border-[#222a3d] px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]/60"
+                  className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={running}
-                className="w-full rounded-xl bg-[#10b981] hover:bg-[#4edea3] disabled:opacity-60 text-[#020617] font-semibold py-2.5 text-xs transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-semibold py-2.5 text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               >
                 {running ? (
                   <>
@@ -554,12 +552,14 @@ export default function TriagePage() {
             </form>
           </div>
 
-          {/* Right Column: Live Agent Log & HITL Gate */}
+          {/* Right Column: What-If Simulator + Live Agent Log + HITL Gate */}
           <div className="lg:col-span-7 space-y-4">
             <WhatIfSimulator
               capacityKwh={form.capacity_kwh}
               physicalStatus={form.physical_status}
-              onApplySoh={(soh) => setForm((prev) => ({ ...prev, soh_pct: soh }))}
+              onApplySoh={(soh) =>
+                setForm((prev) => ({ ...prev, soh_pct: soh }))
+              }
             />
 
             <AgentActivityLog
@@ -570,11 +570,11 @@ export default function TriagePage() {
             />
 
             {error && (
-              <div className="rounded-2xl bg-rose-500/10 border border-rose-500/35 p-4 flex items-start gap-2.5 text-xs text-rose-200">
-                <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+              <div className="rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-2.5 text-xs text-rose-700">
+                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold">Gagal Menjalankan Agen</div>
-                  <p className="mt-0.5 text-rose-200/90">{error}</p>
+                  <p className="mt-0.5">{error}</p>
                 </div>
               </div>
             )}
@@ -588,9 +588,9 @@ export default function TriagePage() {
               />
             ) : (
               !running && (
-                <div className="rounded-2xl bg-[#131b2e]/60 border border-dashed border-[#222a3d] p-6 text-center space-y-1.5">
-                  <Sparkles className="h-5 w-5 text-slate-500 mx-auto" />
-                  <div className="text-xs font-medium text-slate-300">
+                <div className="rounded-2xl bg-white border border-dashed border-slate-300 p-6 text-center space-y-1.5">
+                  <Sparkles className="h-5 w-5 text-slate-400 mx-auto" />
+                  <div className="text-xs font-medium text-slate-700">
                     Kartu Gerbang HITL akan muncul otomatis di sini
                   </div>
                   <p className="text-[11px] text-slate-500">
@@ -606,4 +606,3 @@ export default function TriagePage() {
     </AppShell>
   );
 }
-

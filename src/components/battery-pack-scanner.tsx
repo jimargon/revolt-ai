@@ -19,8 +19,7 @@ export function BatteryPackScanner({
 }: BatteryPackScannerProps) {
   const baseVoltage = chemistry === "LFP" ? 3.28 : 3.68;
   const isDanger = physicalStatus === "SWELLING_OR_LEAK" || sohPct < 55;
-  const isLocalIssue =
-    physicalStatus === "LOCAL_MODULE_ISSUE" && !isDanger;
+  const isLocalIssue = physicalStatus === "LOCAL_MODULE_ISSUE" && !isDanger;
 
   const modules = Array.from({ length: 12 }, (_, idx) => {
     const id = idx + 1;
@@ -64,8 +63,7 @@ export function BatteryPackScanner({
   );
 
   return (
-    <div className="rounded-2xl bg-[#0b1326] border border-[#222a3d] p-4 space-y-3 relative overflow-hidden">
-      {/* Subtle scanning sweep overlay when agent is running */}
+    <div className="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-4 space-y-3 relative overflow-hidden">
       {scanning && (
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-transparent via-sky-400/15 to-transparent animate-pulse" />
       )}
@@ -75,10 +73,10 @@ export function BatteryPackScanner({
           <div
             className={`h-7 w-7 rounded-lg flex items-center justify-center border ${
               isDanger
-                ? "bg-rose-500/15 border-rose-500/40 text-rose-400"
+                ? "bg-rose-50 border-rose-200 text-rose-600"
                 : isLocalIssue
-                  ? "bg-sky-500/15 border-sky-500/40 text-[#89ceff]"
-                  : "bg-emerald-500/15 border-emerald-500/40 text-[#4edea3]"
+                  ? "bg-sky-50 border-sky-200 text-sky-600"
+                  : "bg-emerald-50 border-emerald-200 text-emerald-600"
             }`}
           >
             {isDanger ? (
@@ -88,55 +86,54 @@ export function BatteryPackScanner({
             )}
           </div>
           <div>
-            <div className="text-xs font-semibold text-white">
+            <div className="text-xs font-semibold text-slate-900">
               {scanning
                 ? "Memindai 12 Modul Sel Pack..."
                 : "Telemetry Pack Baterai (12 Modul)"}
             </div>
-            <div className="text-[10px] font-mono text-slate-400">
+            <div className="text-[10px] font-mono text-slate-500">
               {chemistry} · {capacityKwh} kWh · SoH {sohPct}%
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] font-mono">
-          <span className="inline-flex items-center gap-1 rounded-md bg-[#131b2e] border border-[#222a3d] px-2 py-0.5 text-slate-300 tabular-nums">
-            <Thermometer className="h-3 w-3 text-[#ffb95f]" />
+        <div className="flex items-center gap-1.5 text-[10px] font-mono">
+          <span className="inline-flex items-center gap-1 rounded-md bg-white border border-slate-200 px-2 py-0.5 text-slate-700 tabular-nums shadow-2xs">
+            <Thermometer className="h-3 w-3 text-amber-500" />
             {avgTemp}°C
           </span>
-          <span className="inline-flex items-center gap-1 rounded-md bg-[#131b2e] border border-[#222a3d] px-2 py-0.5 text-slate-300 tabular-nums">
-            <Zap className="h-3 w-3 text-[#4edea3]" />
+          <span className="inline-flex items-center gap-1 rounded-md bg-white border border-slate-200 px-2 py-0.5 text-slate-700 tabular-nums shadow-2xs">
+            <Zap className="h-3 w-3 text-emerald-600" />
             {baseVoltage}V/sel
           </span>
         </div>
       </div>
 
-      {/* 12-Module Schematic Grid */}
       <div className="grid grid-cols-4 gap-2 relative z-10">
         {modules.map((m) => {
           const style =
             m.state === "critical"
-              ? "bg-rose-500/15 border-rose-500/60 text-rose-200 shadow-[0_0_14px_-3px_rgba(244,63,94,0.55)]"
+              ? "bg-rose-50 border-rose-300 text-rose-900 shadow-xs"
               : m.state === "degraded"
-                ? "bg-sky-500/15 border-sky-400/55 text-[#89ceff]"
-                : "bg-emerald-500/10 border-emerald-500/30 text-[#4edea3]";
+                ? "bg-sky-50 border-sky-300 text-sky-900"
+                : "bg-white border-emerald-200 text-slate-900";
           return (
             <div
               key={m.id}
-              className={`rounded-lg border p-2 transition-all ${style} ${
+              className={`rounded-xl border p-2 transition-all hover:-translate-y-0.5 ${style} ${
                 scanning ? "animate-pulse" : ""
               }`}
             >
-              <div className="flex items-center justify-between text-[10px] font-mono font-semibold">
+              <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-slate-500">
                 <span>M{String(m.id).padStart(2, "0")}</span>
                 {m.state === "critical" && (
-                  <AlertTriangle className="h-2.5 w-2.5 text-rose-400" />
+                  <AlertTriangle className="h-2.5 w-2.5 text-rose-600" />
                 )}
               </div>
-              <div className="text-[11px] font-mono font-bold mt-0.5 tabular-nums text-white">
+              <div className="text-[11px] font-mono font-bold mt-0.5 tabular-nums text-slate-900">
                 {m.voltage}V
               </div>
-              <div className="text-[9px] font-mono opacity-80 tabular-nums">
+              <div className="text-[9px] font-mono text-slate-500 tabular-nums">
                 {m.temp}°C
               </div>
             </div>
@@ -144,19 +141,19 @@ export function BatteryPackScanner({
         })}
       </div>
 
-      <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5 relative z-10">
+      <div className="flex items-center justify-between text-[10px] text-slate-500 pt-0.5 relative z-10">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#10b981]" /> Normal
+            <span className="h-2 w-2 rounded-full bg-emerald-500" /> Normal
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#0ea5e9]" /> Drop Lokal
+            <span className="h-2 w-2 rounded-full bg-sky-500" /> Drop Lokal
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-rose-500" /> Kritis B3
           </span>
         </div>
-        <span className="font-mono text-slate-500">SIMULASI BMS</span>
+        <span className="font-mono text-slate-400">SIMULASI BMS</span>
       </div>
     </div>
   );

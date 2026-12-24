@@ -14,28 +14,28 @@ const HUBS = [
     x: 90,
     y: 55,
     role: "PLTS / BESS Hub",
-    color: "#10b981",
+    color: "#059669",
   },
   {
     city: "Bekasi",
     x: 205,
     y: 62,
     role: "BESS & Refurbish Hub",
-    color: "#10b981",
+    color: "#059669",
   },
   {
     city: "Bogor",
     x: 130,
     y: 132,
     role: "Fasilitas Recycle B3",
-    color: "#f43f5e",
+    color: "#e11d48",
   },
   {
     city: "Bandung",
     x: 295,
     y: 145,
     role: "Sentra Rekondisi Sel",
-    color: "#0ea5e9",
+    color: "#0284c7",
   },
 ];
 
@@ -45,30 +45,29 @@ export function CorridorMap({
   recycleCount,
 }: CorridorMapProps) {
   return (
-    <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-5 flex flex-col justify-between space-y-3">
+    <div className="rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between space-y-3 shadow-xs h-full">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Navigation className="h-4 w-4 text-[#4edea3]" />
-          <h2 className="text-sm font-semibold text-white">
-            Peta Koridor Logistik Sirkular &amp; B3
+          <Navigation className="h-4 w-4 text-emerald-600" />
+          <h2 className="text-sm font-semibold text-slate-900">
+            Koridor Logistik Sirkular
           </h2>
         </div>
-        <span className="text-[10px] font-mono text-slate-400 bg-[#060e20] border border-[#222a3d] px-2 py-0.5 rounded-full">
+        <span className="text-[10px] font-mono text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full">
           Jabodetabek – Bandung
         </span>
       </div>
 
-      <div className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3 relative overflow-hidden">
+      <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3 relative overflow-hidden">
         <svg
           viewBox="0 0 380 185"
           className="w-full h-44"
           role="img"
           aria-label="Peta koridor logistik baterai EV Jabodetabek Bandung"
         >
-          {/* Subtle grid */}
           <defs>
             <pattern
-              id="grid"
+              id="grid-light"
               width="24"
               height="24"
               patternUnits="userSpaceOnUse"
@@ -76,14 +75,13 @@ export function CorridorMap({
               <path
                 d="M 24 0 L 0 0 0 24"
                 fill="none"
-                stroke="#171f33"
+                stroke="#e2e8f0"
                 strokeWidth="1"
               />
             </pattern>
           </defs>
-          <rect width="380" height="185" fill="url(#grid)" />
+          <rect width="380" height="185" fill="url(#grid-light)" />
 
-          {/* Corridor connection lines */}
           <line
             x1="90"
             y1="55"
@@ -92,7 +90,7 @@ export function CorridorMap({
             stroke="#10b981"
             strokeWidth="2"
             strokeDasharray="5 4"
-            strokeOpacity="0.65"
+            strokeOpacity="0.8"
           />
           <line
             x1="205"
@@ -102,7 +100,7 @@ export function CorridorMap({
             stroke="#0ea5e9"
             strokeWidth="2"
             strokeDasharray="5 4"
-            strokeOpacity="0.65"
+            strokeOpacity="0.8"
           />
           <line
             x1="90"
@@ -112,7 +110,7 @@ export function CorridorMap({
             stroke="#f43f5e"
             strokeWidth="2"
             strokeDasharray="5 4"
-            strokeOpacity="0.65"
+            strokeOpacity="0.8"
           />
           <line
             x1="205"
@@ -122,10 +120,9 @@ export function CorridorMap({
             stroke="#f43f5e"
             strokeWidth="1.5"
             strokeDasharray="4 4"
-            strokeOpacity="0.45"
+            strokeOpacity="0.55"
           />
 
-          {/* Hub nodes */}
           {HUBS.map((hub) => (
             <g key={hub.city}>
               <circle
@@ -139,16 +136,16 @@ export function CorridorMap({
               <text
                 x={hub.x + 10}
                 y={hub.y - 4}
-                fill="#ffffff"
+                fill="#0f172a"
                 fontSize="11"
-                fontWeight="600"
+                fontWeight="700"
               >
                 {hub.city}
               </text>
               <text
                 x={hub.x + 10}
                 y={hub.y + 9}
-                fill="#94a3b8"
+                fill="#64748b"
                 fontSize="8.5"
               >
                 {hub.role}
@@ -159,26 +156,26 @@ export function CorridorMap({
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-[11px] tabular-nums">
-        <div className="rounded-lg bg-[#060e20] border border-[#222a3d] px-2.5 py-1.5 flex items-center justify-between">
-          <span className="text-slate-400 flex items-center gap-1">
-            <MapPin className="h-3 w-3 text-[#4edea3]" />
+        <div className="rounded-lg bg-emerald-50 border border-emerald-200/80 px-2.5 py-1.5 flex items-center justify-between">
+          <span className="text-emerald-800 flex items-center gap-1">
+            <MapPin className="h-3 w-3 text-emerald-600" />
             BESS
           </span>
-          <span className="font-bold text-[#4edea3]">{secondLifeCount}</span>
+          <span className="font-bold text-emerald-700">{secondLifeCount}</span>
         </div>
-        <div className="rounded-lg bg-[#060e20] border border-[#222a3d] px-2.5 py-1.5 flex items-center justify-between">
-          <span className="text-slate-400 flex items-center gap-1">
-            <MapPin className="h-3 w-3 text-[#89ceff]" />
+        <div className="rounded-lg bg-sky-50 border border-sky-200/80 px-2.5 py-1.5 flex items-center justify-between">
+          <span className="text-sky-800 flex items-center gap-1">
+            <MapPin className="h-3 w-3 text-sky-600" />
             Refurbish
           </span>
-          <span className="font-bold text-[#89ceff]">{refurbishCount}</span>
+          <span className="font-bold text-sky-700">{refurbishCount}</span>
         </div>
-        <div className="rounded-lg bg-[#060e20] border border-[#222a3d] px-2.5 py-1.5 flex items-center justify-between">
-          <span className="text-slate-400 flex items-center gap-1">
-            <MapPin className="h-3 w-3 text-rose-400" />
+        <div className="rounded-lg bg-rose-50 border border-rose-200/80 px-2.5 py-1.5 flex items-center justify-between">
+          <span className="text-rose-800 flex items-center gap-1">
+            <MapPin className="h-3 w-3 text-rose-600" />
             B3
           </span>
-          <span className="font-bold text-rose-300">{recycleCount}</span>
+          <span className="font-bold text-rose-700">{recycleCount}</span>
         </div>
       </div>
     </div>
