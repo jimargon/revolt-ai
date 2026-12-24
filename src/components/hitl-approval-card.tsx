@@ -47,6 +47,7 @@ interface HitlApprovalCardProps {
   modelSummary: string;
   partnerOptions: PartnerOption[];
   onDecisionComplete?: () => void;
+  onResetTriage?: () => void;
 }
 
 function formatIdr(value: number): string {
@@ -79,6 +80,7 @@ export function HitlApprovalCard({
   modelSummary,
   partnerOptions,
   onDecisionComplete,
+  onResetTriage,
 }: HitlApprovalCardProps) {
   const [selectedPartnerId, setSelectedPartnerId] = useState<string>(
     recommendation.recommended_partner_id ||
@@ -235,6 +237,15 @@ export function HitlApprovalCard({
             Buka Inbox Webhook Mitra
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
+          {onResetTriage && (
+            <button
+              type="button"
+              onClick={onResetTriage}
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium px-4 py-2.5 text-xs transition cursor-pointer"
+            >
+              Analisis Baterai Berikutnya
+            </button>
+          )}
         </div>
       </div>
     );
@@ -253,6 +264,17 @@ export function HitlApprovalCard({
         <p className="text-[11px] text-slate-500">
           Tidak ada webhook yang dikirim dan tidak ada manifest yang dibuat.
         </p>
+        {onResetTriage && (
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={onResetTriage}
+              className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-medium px-4 py-2 text-xs transition cursor-pointer"
+            >
+              Analisis Baterai Berikutnya
+            </button>
+          </div>
+        )}
       </div>
     );
   }

@@ -585,6 +585,13 @@ export default function TriagePage() {
                 recommendation={hitlData.recommendation}
                 modelSummary={hitlData.modelSummary}
                 partnerOptions={hitlData.partnerOptions}
+                onResetTriage={() => {
+                  setHitlData(null);
+                  setSteps(INITIAL_STEPS);
+                  setAgentMode(null);
+                  setFallbackReason(null);
+                  setError(null);
+                }}
               />
             ) : (
               !running && (

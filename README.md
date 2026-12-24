@@ -1,4 +1,4 @@
-﻿# ReVolt AI
+# ReVolt AI
 
 > Mobilnya pensiun, baterainya belum tentu ikut pensiun.
 
@@ -8,9 +8,9 @@ cabang Software Development (Google Developer Group on Campus IPB University),
 dengan tema **Agentic Era: Human-AI Collaboration in the Digital Economy**.
 
 Agen menganalisis baterai kendaraan listrik bekas yang masuk ke bengkel,
-menentukan jalurnya â€” dipakai lagi sebagai penyimpanan listrik
+menentukan jalurnya — dipakai lagi sebagai penyimpanan listrik
 (Second-Life BESS), diperbaiki modulnya (Refurbish), atau dikarantina lalu
-didaur ulang sebagai limbah B3 (Recycle B3) â€” mencocokkannya dengan mitra
+didaur ulang sebagai limbah B3 (Recycle B3) — mencocokkannya dengan mitra
 penerima, menghitung nilai bersihnya, lalu **berhenti di gerbang persetujuan
 teknisi manusia (Human-in-the-Loop)**. Tidak ada order yang dieksekusi
 sebelum teknisi menyetujui.
@@ -22,22 +22,23 @@ sintetis** untuk demonstrasi lomba.
 
 - **Nama produk:** ReVolt AI
 - **Tim:** Walker
-- **Lomba:** Tech League 2026 â€” Software Development
+- **Lomba:** Tech League 2026 — Software Development
 - **Tema:** Agentic Era: Human-AI Collaboration in the Digital Economy
 - **Pengguna utama:** teknisi dan kepala bengkel servis mobil listrik
-- **Status:** aplikasi web full-stack (backend + 5 halaman frontend) selesai terintegrasi dengan Supabase dan Gemini
+- **Status:** aplikasi web full-stack (backend + 5 halaman frontend Clean Modern Bento) selesai, teruji, dan live di Vercel
+- **Live Demo (1-Klik Juri):** https://revolt-ai-eta.vercel.app/demo
 
 ## 2. Key Features
 
 - **Agen AI dengan tool calling nyata.** Model Gemini
   (`gemini-3.5-flash-lite`) melalui Vercel AI SDK menjalankan tiga tool
   berurutan:
-  1. `evaluate_battery_grade` â€” menentukan jalur, grade, safety flag,
+  1. `evaluate_battery_grade` — menentukan jalur, grade, safety flag,
      catatan risiko, dan alasan dari kondisi fisik serta State of Health
      (SoH) baterai.
-  2. `query_offtaker_partners` â€” query nyata ke tabel mitra di Supabase,
+  2. `query_offtaker_partners` — query nyata ke tabel mitra di Supabase,
      difilter jenis mitra dan kimia baterai yang diterima.
-  3. `estimate_net_valuation` â€” menghitung nilai kotor, ongkos angkut, dan
+  3. `estimate_net_valuation` — menghitung nilai kotor, ongkos angkut, dan
      nilai bersih tiap mitra, lalu mengurutkannya dari nilai bersih
      tertinggi.
 - **Gerbang persetujuan manusia (HITL).** Setelah analisis, order tersimpan
@@ -71,14 +72,14 @@ sintetis** untuk demonstrasi lomba.
 ## 3. Tech Stack
 
 - **Framework:** Next.js 16 (App Router), TypeScript, React 19
-- **Styling:** Tailwind CSS 4 + `lucide-react` (desain dark industrial tech)
+- **Styling & UI:** Tailwind CSS 4 + `lucide-react` (Clean Modern Bento / Light Mode)
 - **Agen AI:** Vercel AI SDK (`ai` + `@ai-sdk/google`), model
   `gemini-3.5-flash-lite`
 - **Database:** PostgreSQL via Supabase (`@supabase/supabase-js`), tanpa ORM
 - **Validasi:** Zod
 - **PDF:** jsPDF
 - **Autentikasi:** cookie sesi demo HTTP-only bertanda tangan HMAC
-- **Deployment:** Vercel (direncanakan tim)
+- **Deployment:** Vercel Production (`https://revolt-ai-eta.vercel.app`)
 
 Struktur utama:
 
@@ -86,13 +87,13 @@ Struktur utama:
 supabase/schema.sql          Skema 4 tabel + Row Level Security
 supabase/seed.sql            6 mitra sintetis (2 per jalur)
 src/proxy.ts                 Proteksi rute halaman dan API
-src/app/page.tsx             Dashboard KPI & riwayat order
-src/app/login/page.tsx       Login portal bengkel (1-klik demo)
-src/app/triage/page.tsx      Triage baterai, Live Agent Log & gerbang HITL
+src/app/page.tsx             Dashboard Ringkasan, Carbon Impact & Peta Koridor
+src/app/login/page.tsx       Login portal bengkel (1-klik demo + /demo)
+src/app/triage/page.tsx      Triage 12-modul, What-If Simulator, Agent Log & HITL
 src/app/partners/page.tsx    Direktori mitra & arsip manifest PDF
 src/app/webhook-inbox/page.tsx Simulasi inbox webhook mitra
 src/app/demo/route.ts        Sesi demo untuk QR/preview juri
-src/components/              AppShell, AgentActivityLog, HitlApprovalCard
+src/components/              AppShell, BatteryPackScanner, WhatIfSimulator, CorridorMap, HITL
 src/app/api/                 API routes (auth, agent, orders, partners, webhooks)
 src/lib/agent-tools.ts       Tiga tool agen
 src/lib/agent-fallback.ts    Orkestrator cadangan deterministik
@@ -103,7 +104,7 @@ tests/agent-rules.test.ts    Tes aturan jalur dan valuasi
 
 Empat tabel database: `offtaker_partners`, `battery_assessments`,
 `disposal_orders`, dan `webhook_logs`. Row Level Security aktif; browser
-tidak mengakses tabel langsung â€” hanya API routes di server yang memakai
+tidak mengakses tabel langsung — hanya API routes di server yang memakai
 secret key setelah memeriksa sesi demo.
 
 ## 4. System Prerequisites
@@ -202,12 +203,12 @@ asli:
 
 | Preset | Kondisi | Hasil | Nilai bersih |
 | --- | --- | --- | --- |
-| A â€” Second-Life BESS | SUV, LFP, 60 kWh, SoH 64%, fisik normal, Bekasi | `SECOND_LIFE_BESS`, disetujui, manifest + webhook HTTP 200 + PDF | Rp19.218.000 |
-| B â€” Refurbish Modul | Sedan, NMC, 50 kWh, SoH 68%, kerusakan satu modul, Bandung | `REFURBISH`, ditolak teknisi tanpa manifest | Rp19.120.000 |
-| C â€” Recycle B3 | Hatchback, NMC, 45 kWh, SoH 48%, kembung/bocor, Bogor | `RECYCLE_B3`, safety flag aktif; approve tanpa konfirmasi keselamatan ditolak HTTP 422, setelah konfirmasi disetujui | Rp2.688.000 |
+| A — Second-Life BESS | SUV, LFP, 60 kWh, SoH 64%, fisik normal, Bekasi | `SECOND_LIFE_BESS`, disetujui, manifest + webhook HTTP 200 + PDF | Rp19.218.000 |
+| B — Refurbish Modul | Sedan, NMC, 50 kWh, SoH 68%, kerusakan satu modul, Bandung | `REFURBISH`, ditolak teknisi tanpa manifest | Rp19.120.000 |
+| C — Recycle B3 | Hatchback, NMC, 45 kWh, SoH 48%, kembung/bocor, Bogor | `RECYCLE_B3`, safety flag aktif; approve tanpa konfirmasi keselamatan ditolak HTTP 422, setelah konfirmasi disetujui | Rp2.688.000 |
 
-Kontrak API lengkap â€” semua endpoint, autentikasi, contoh request/response,
-bentuk error, dan payload approve/reject â€” ada di
+Kontrak API lengkap — semua endpoint, autentikasi, contoh request/response,
+bentuk error, dan payload approve/reject — ada di
 [docs/api-contract.md](docs/api-contract.md).
 
 ## 8. Demo Credentials
@@ -216,7 +217,7 @@ Akun demo tetap untuk juri dan pengujian:
 
 - **Email:** `bengkel.demo@revolt.ai`
 - **Password:** `ReVolt2026!`
-- **Nama tampilan:** Teknisi Demo â€” Bengkel EV Nusantara (Sintetis)
+- **Nama tampilan:** Teknisi Demo — Bengkel EV Nusantara (Sintetis)
 
 Atau buka rute `/demo` untuk langsung masuk dengan sesi demo yang sama
 tanpa mengetik kredensial. Rute ini dipakai untuk QR poster dan tautan
@@ -246,4 +247,3 @@ Sesuai aturan lomba, tim mendeklarasikan penggunaan **alat bantu AI**
 untuk membantu penulisan kode backend, dokumentasi, dan debugging selama
 periode pengerjaan. Seluruh keputusan produk, pengujian, dan tanggung
 jawab akhir tetap berada pada tim Walker.
-

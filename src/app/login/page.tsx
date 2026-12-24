@@ -50,7 +50,13 @@ export default function LoginPage() {
         return;
       }
 
-      router.push(json?.data?.redirect_to || "/");
+      const params = new URLSearchParams(window.location.search);
+      const nextParam = params.get("next");
+      const safeNext =
+        nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+          ? nextParam
+          : null;
+      router.push(safeNext || json?.data?.redirect_to || "/");
       router.refresh();
     } catch {
       setError("Koneksi gagal. Pastikan server berjalan dan coba lagi.");
