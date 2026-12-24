@@ -10,11 +10,13 @@ import {
   Coins,
   FileDown,
   Layers,
+  Leaf,
   Loader2,
   RefreshCw,
   Search,
 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { CorridorMap } from "@/components/corridor-map";
 import {
   HitlApprovalCard,
   type PartnerOption,
@@ -141,6 +143,16 @@ export default function DashboardPage() {
     return () => clearTimeout(id);
   }, [loadDashboard]);
 
+  const estimatedCo2SavedKg = orders
+    .filter((o) => o.status === "APPROVED")
+    .reduce((sum, o) => {
+      const kwh = Number(o.assessment?.capacity_kwh || 0);
+      const pathway = o.assessment?.recommended_pathway;
+      const factor =
+        pathway === "RECYCLE_B3" ? 18 : pathway === "REFURBISH" ? 52 : 65;
+      return sum + Math.round(kwh * factor);
+    }, 0);
+
   const totalPathways =
     (distribution?.SECOND_LIFE_BESS ?? 0) +
     (distribution?.REFURBISH ?? 0) +
@@ -164,7 +176,7 @@ export default function DashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-bold text-white tracking-tight">
-              Dashboard Ringkasan &amp; Riwayat Order
+              Mission Control — Dashboard Sirkular EV
             </h1>
             <p className="text-xs text-slate-400 mt-1">
               Pantau hasil triage agen ReVolt AI, antrean persetujuan HITL, dan
@@ -195,6 +207,31 @@ export default function DashboardPage() {
             {error}
           </div>
         )}
+
+        {/* Carbon Impact Hero Banner */}
+        <div className="rounded-2xl bg-gradient-to-r from-emerald-500/15 via-[#131b2e] to-sky-500/15 border border-emerald-500/30 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
+              <Leaf className="h-5 w-5 text-[#4edea3]" />
+            </div>
+            <div>
+              <div className="text-[11px] font-semibold text-[#4edea3] uppercase tracking-wider">
+                Dampak Ekonomi Sirkular &amp; Dekarbonisasi
+              </div>
+              <div className="text-sm text-slate-200 mt-0.5">
+                Estimasi emisi karbon tercegah dari order disetujui:{" "}
+                <span className="font-bold text-white tabular-nums">
+                  {loading
+                    ? "—"
+                    : `${estimatedCo2SavedKg.toLocaleString("id-ID")} kg CO₂e`}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="text-[11px] font-mono text-slate-300 bg-[#060e20]/80 border border-[#222a3d] px-3 py-1.5 rounded-lg">
+            Second-Life BESS · Refurbish · Recycle B3
+          </div>
+        </div>
 
         {/* 4 KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -241,68 +278,78 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Circular Pathway Distribution */}
-        <div className="rounded-2xl bg-[#131b2e] border border-[#222a3d] p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">
-              Ringkasan Distribusi Jalur Sirkular
-            </h2>
-            <span className="text-xs text-slate-400 tabular-nums">
-              Total: {totalPathways} asesmen
-            </span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {[
-              {
-                label: "Second-Life BESS",
-                count: distribution?.SECOND_LIFE_BESS ?? 0,
-                bar: "bg-[#10b981]",
-                badge: "text-[#4edea3] bg-emerald-500/10 border-emerald-500/30",
-              },
-              {
-                label: "Refurbish Modul",
-                count: distribution?.REFURBISH ?? 0,
-                bar: "bg-[#0ea5e9]",
-                badge: "text-[#89ceff] bg-sky-500/10 border-sky-500/30",
-              },
-              {
-                label: "Recycle B3",
-                count: distribution?.RECYCLE_B3 ?? 0,
-                bar: "bg-rose-500",
-                badge: "text-rose-300 bg-rose-500/10 border-rose-500/30",
-              },
-            ].map((item) => {
-              const pct =
-                totalPathways > 0
-                  ? Math.round((item.count / totalPathways) * 100)
-                  : 0;
-              return (
-                <div
-                  key={item.label}
-                  className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 space-y-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${item.badge}`}
-                    >
-                      {item.label}
-                    </span>
-                    <span className="text-sm font-bold text-white tabular-nums">
-                      {item.count}{" "}
-                      <span className="text-xs font-normal text-slate-400">
-                        ({pct}%)
+        {/* Circular Pathway Distribution + Corridor Map */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-7 rounded-2xl bg-[#131b2e] border border-[#222a3d] p-5 space-y-3 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-white">
+                Ringkasan Distribusi Jalur Sirkular
+              </h2>
+              <span className="text-xs text-slate-400 tabular-nums">
+                Total: {totalPathways} asesmen
+              </span>
+            </div>
+            <div className="space-y-3">
+              {[
+                {
+                  label: "Second-Life BESS",
+                  count: distribution?.SECOND_LIFE_BESS ?? 0,
+                  bar: "bg-[#10b981]",
+                  badge: "text-[#4edea3] bg-emerald-500/10 border-emerald-500/30",
+                },
+                {
+                  label: "Refurbish Modul",
+                  count: distribution?.REFURBISH ?? 0,
+                  bar: "bg-[#0ea5e9]",
+                  badge: "text-[#89ceff] bg-sky-500/10 border-sky-500/30",
+                },
+                {
+                  label: "Recycle B3",
+                  count: distribution?.RECYCLE_B3 ?? 0,
+                  bar: "bg-rose-500",
+                  badge: "text-rose-300 bg-rose-500/10 border-rose-500/30",
+                },
+              ].map((item) => {
+                const pct =
+                  totalPathways > 0
+                    ? Math.round((item.count / totalPathways) * 100)
+                    : 0;
+                return (
+                  <div
+                    key={item.label}
+                    className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${item.badge}`}
+                      >
+                        {item.label}
                       </span>
-                    </span>
+                      <span className="text-sm font-bold text-white tabular-nums">
+                        {item.count} unit{" "}
+                        <span className="text-xs font-normal text-slate-400">
+                          ({pct}%)
+                        </span>
+                      </span>
+                    </div>
+                    <div className="h-2 rounded-full bg-[#171f33] overflow-hidden">
+                      <div
+                        className={`h-full ${item.bar} transition-all`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="h-1.5 rounded-full bg-[#171f33] overflow-hidden">
-                    <div
-                      className={`h-full ${item.bar} transition-all`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <CorridorMap
+              secondLifeCount={distribution?.SECOND_LIFE_BESS ?? 0}
+              refurbishCount={distribution?.REFURBISH ?? 0}
+              recycleCount={distribution?.RECYCLE_B3 ?? 0}
+            />
           </div>
         </div>
 

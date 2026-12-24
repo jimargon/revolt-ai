@@ -12,6 +12,8 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import { BatteryPackScanner } from "@/components/battery-pack-scanner";
+import { WhatIfSimulator } from "@/components/what-if-simulator";
 import {
   AgentActivityLog,
   type AgentTraceStep,
@@ -332,6 +334,15 @@ export default function TriagePage() {
               </div>
             </div>
 
+            {/* 12-Module Interactive Battery Pack Scanner */}
+            <BatteryPackScanner
+              chemistry={form.chemistry}
+              capacityKwh={form.capacity_kwh}
+              sohPct={form.soh_pct}
+              physicalStatus={form.physical_status}
+              scanning={running}
+            />
+
             {/* Dynamic Battery Health Gauge */}
             <div className="rounded-xl bg-[#060e20] border border-[#222a3d] p-3.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
@@ -545,6 +556,12 @@ export default function TriagePage() {
 
           {/* Right Column: Live Agent Log & HITL Gate */}
           <div className="lg:col-span-7 space-y-4">
+            <WhatIfSimulator
+              capacityKwh={form.capacity_kwh}
+              physicalStatus={form.physical_status}
+              onApplySoh={(soh) => setForm((prev) => ({ ...prev, soh_pct: soh }))}
+            />
+
             <AgentActivityLog
               steps={steps}
               mode={agentMode}
@@ -589,3 +606,4 @@ export default function TriagePage() {
     </AppShell>
   );
 }
+
